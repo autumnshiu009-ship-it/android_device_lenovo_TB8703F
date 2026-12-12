@@ -14,28 +14,11 @@ PRODUCT_SHIPPING_API_LEVEL := 28
 # Inherit from TB8703F device
 $(call inherit-product, device/lenovo/TB8703F/device.mk)
 
-# build62 P0-3: WiFi-only P8 has no modem; remove the complete telephony/
-# telecom/IMS/CNE/DPM app stack so no persistent process starts on first boot.
-#
-# The filter-out below is the requested product-level hook. NOTE: inherited
-# product lists are still @inherit placeholders at this point, so it is a
-# no-op for inherited entries (the same build59 Jelly lesson). The effective
-# removal is:
-#   - AOSP apps: Via's overrides list in
-#     device/lenovo/msm8953-common/prebuilts/apps/Android.bp; the Make
-#     module-overrides pass runs after inheritance expansion;
-#   - PRODUCT_SYSTEM_SERVER_APPS Telecom: removed at its source in
-#     build/make/target/product/handheld_system.mk (a filter here would also
-#     not see the inherited value);
-#   - Qualcomm APKs/daemons: removed from
-#     vendor/lenovo/msm8953-common/msm8953-common-vendor.mk.
-# The filter is kept so direct PRODUCT_PACKAGES additions in future device
-# makefiles are also covered.
-PRODUCT_PACKAGES := $(filter-out \
-    TeleService Telecom MmsService TelephonyProvider TelephonyProviderHsum \
-    SecureElement SimAppDialog, \
-    $(PRODUCT_PACKAGES))
-PRODUCT_SYSTEM_SERVER_APPS := $(filter-out Telecom,$(PRODUCT_SYSTEM_SERVER_APPS))
+# build76: unified TB-8703F (WiFi-only APQ8053) + TB-8703N (LTE MSM8953) build.
+# Keep the AOSP/LineageOS telephony/telecom stack installed for TB-8703N;
+# TB-8703F (androidboot.baseband=apq) strips telephony feature XMLs at flash
+# time in move_files.sh and disables modem properties/daemons at boot in
+# init_msm8953.cpp + init.p8.rc.
 
 # China defaults (build59): boot in Simplified Chinese and Asia/Shanghai.
 # PRODUCT_LOCALES drives ro.product.locale (gen_build_prop.py uses the first

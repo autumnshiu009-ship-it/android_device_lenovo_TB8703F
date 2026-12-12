@@ -17,6 +17,6 @@
  */
 -->
 <resources>
-    <!-- Default for Settings.Global.DEVICE_NAME $1=MODEL-->
-    <string name="def_device_name_simple">Lenovo TB8703F</string>
+    <!-- Default for Settings.Global.DEVICE_NAME $1=MODEL (auto-adapts to TB-8703F / TB-8703N) -->
+    <string name="def_device_name_simple">%1$s</string>
 </resources>
