@@ -1,10 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
 <device name="Android">
-    <item name="screen.on.display0">63</item>
-    <item name="screen.full.display0">261</item>
-    <item name="wifi.on">0.1</item>
-    <item name="wifi.active">0.1</item>
-    <item name="wifi.scan">0.1</item>
+    <!-- 8-inch 1920x1200 IPS LCD running at 90Hz -->
+    <item name="screen.on.display0">95</item>
+    <item name="screen.full.display0">340</item>
+
+    <!-- WCN3680B Wi-Fi (mA) -->
+    <item name="wifi.on">3</item>
+    <item name="wifi.active">120</item>
+    <item name="wifi.scan">85</item>
+
+    <!-- APQ8053/MSM8953 8x Cortex-A53 single-cluster -->
     <array name="cpu.clusters.cores">
         <value>8</value>
     </array>
@@ -17,6 +22,7 @@
         <value>1958400</value>
         <value>2016000</value>
     </array>
+    <item name="cpu.cluster_power.cluster0">25</item>
     <array name="cpu.core_power.cluster0">
         <value>151</value>
         <value>169</value>
@@ -28,6 +34,12 @@
     </array>
     <item name="cpu.suspend">1.6</item>
     <item name="cpu.idle">1.6</item>
+    <item name="cpu.active">8</item>
+
+    <!-- Battery & WCN3680B Bluetooth controller (mA / mV) -->
     <item name="battery.capacity">4250</item>
+    <item name="bluetooth.controller.idle">1.5</item>
+    <item name="bluetooth.controller.rx">40</item>
+    <item name="bluetooth.controller.tx">55</item>
     <item name="bluetooth.controller.voltage">3300</item>
 </device>
