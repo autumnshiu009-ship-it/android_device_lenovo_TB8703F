@@ -24,4 +24,9 @@
         <item>20</item>
         <item>30</item>
     </integer-array>
+
+    <!-- P8: panel supports 90Hz; make 90 the default render frame rate so apps
+         without a frame rate preference render at 90 instead of the AOSP
+         default of 60 (which SF rounds down to 45 on a 90Hz panel). -->
+    <integer name="config_defaultRefreshRate">90</integer>
 </resources>

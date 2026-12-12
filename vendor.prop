@@ -1,6 +1,6 @@
 #
-# vendor.prop for lenovo_tb8703n
+# vendor.prop for lenovo_tb8703f
 #
 
 # Bluetooth
-bluetooth.device.default_name=Lenovo TB8703N
+bluetooth.device.default_name=Lenovo TB8703F

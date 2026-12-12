@@ -1,4 +1,4 @@
-# Device Tree for Lenovo Tab3 8 plus (TB8703N)
+# Device Tree for Lenovo Tab3 8 plus (TB8703F / TB-8703F)
 
 ## Spec Sheet
 

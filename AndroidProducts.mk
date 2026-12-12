@@ -5,9 +5,9 @@
 #
 
 PRODUCT_MAKEFILES := \
-    $(LOCAL_DIR)/lineage_TB8703N.mk
+    $(LOCAL_DIR)/lineage_TB8703F.mk
 
 COMMON_LUNCH_CHOICES := \
-    lineage_TB8703N-user \
-    lineage_TB8703N-userdebug \
-    lineage_TB8703N-eng
+    lineage_TB8703F-user \
+    lineage_TB8703F-userdebug \
+    lineage_TB8703F-eng

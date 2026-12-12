@@ -61,7 +61,8 @@ fi
 set -e
 
 # Required!
-export DEVICE=TB8703N
+export DEVICE=TB8703F
+export VENDOR_DEVICE=TB8703N
 export DEVICE_COMMON=msm8953-common
 export VENDOR=lenovo
 
