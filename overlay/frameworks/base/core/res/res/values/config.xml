@@ -25,8 +25,9 @@
         <item>30</item>
     </integer-array>
 
-    <!-- P8: panel supports 90Hz; make 90 the default render frame rate so apps
-         without a frame rate preference render at 90 instead of the AOSP
-         default of 60 (which SF rounds down to 45 on a 90Hz panel). -->
+    <!-- P8: panel supports 90Hz and 60Hz via MDSS VFP DFPS; default both
+         render rate and peak refresh rate to 90Hz so Smooth Display defaults
+         to ON while allowing clean switching down to 60Hz. -->
     <integer name="config_defaultRefreshRate">90</integer>
+    <integer name="config_defaultPeakRefreshRate">90</integer>
 </resources>
