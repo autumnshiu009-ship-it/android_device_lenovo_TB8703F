@@ -46,8 +46,8 @@ function blob_fixup() {
             "${PATCHELF}" --remove-needed "libgui.so" "${2}"
             ;;
         vendor/bin/mm-qcamera-daemon)
-            "${PATCHELF}" --add-needed "libshims_camera" "${2}"
-            sed -i 's|/data/misc/camera/cam_socket|/data/vendor/qcam/cam_socket|g' "${2}
+            "${PATCHELF}" --add-needed "libshims_camera.so" "${2}"
+            sed -i 's|/data/misc/camera/cam_socket|/data/vendor/qcam/cam_socket|g' "${2}"
             ;;
     esac
 }
